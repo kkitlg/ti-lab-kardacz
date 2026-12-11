@@ -93,6 +93,7 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
 
     <section id="cennik">
         <h2>Nasz cennik</h2>
+        <p id="status" role="status">Ładowanie cennika...</p>
 
         <table>
         <thead>
@@ -102,13 +103,8 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
             </tr>
         </thead>
 
-        <tbody>
-            <?php foreach ($cennik as $usluga): ?>
-                <tr>
-                    <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
-                    <td class="num">od <?= $usluga['cena'] ?> zł</td>
-                </tr>
-            <?php endforeach; ?>
+        <tbody id="tabela-cennika">
+            
         </tbody>
     </table>
 
