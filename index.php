@@ -93,6 +93,8 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
 
     <section id="cennik">
         <h2>Nasz cennik</h2>
+        <label for="max">Maksymalna cena usługi (zł):</label>
+        <input type="number" id="max" min="0" placeholder="Wpisz maksymalną cenę">
         <p id="status" role="status">Ładowanie cennika...</p>
 
         <table>
@@ -110,39 +112,17 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
 
     </section>
 
-    <section id="wykres">
-    <h2>Ceny usług – wykres</h2>
+    <section id="sekcja-wykresu">
+        <h2>Ceny usług – wykres</h2>
 
-        <svg viewBox="0 0 420 <?= count($cennik) * 45 + 10 ?>"
-            width="420"
-            height="<?= count($cennik) * 45 + 10 ?>"
-            role="img"
-            aria-labelledby="wykres-tytul">
+    <svg id="wykres"
+        viewBox="0 0 420 300"
+        width="420"
+        role="img"
+        aria-labelledby="wykres-tytul">
 
-            <title id="wykres-tytul">Ceny usług pracowni Szprycha</title>
-
-            <?php foreach ($cennik as $i => $usluga): ?>
-            <text
-                x="10"
-                y="<?= 23 + $i * 45 ?>"
-                font-size="14"
-            ><?= htmlspecialchars($usluga['nazwa']) ?></text>
-
-            <rect
-                x="160"
-                y="<?= 5 + $i * 45 ?>"
-                width="<?= $usluga['cena'] * 1.5 ?>"
-                height="20"
-                fill="#e2dcff"
-            />
-
-            <text
-                x="<?= 170 + $usluga['cena'] * 1.5 ?>"
-                y="<?= 23 + $i * 45 ?>"
-                font-size="14"
-            ><?= $usluga['cena'] ?> zł</text>
-            <?php endforeach; ?>
-        </svg>
+        <title id="wykres-tytul">Ceny usług pracowni Szprycha</title>
+    </svg>
     </section>
 
     <footer id="kontakt">
