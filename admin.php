@@ -3,8 +3,6 @@
 require 'auth.php';
 require 'baza.php';
 
-$blad = '';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['akcja'] ?? '') === 'usun') {
     $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
@@ -15,24 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['akcja'] ?? '') === 'usun')
 
     header('Location: admin.php');
     exit;
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['akcja'] ?? '') === 'dodaj') {
-    $nazwa = trim($_POST['nazwa'] ?? '');
-    $cena = filter_var($_POST['cena'] ?? '', FILTER_VALIDATE_INT);
-
-    if ($nazwa !== '' && strlen($nazwa) <= 400 && $cena !== false && $cena >= 1) {
-        $z = $pdo->prepare('INSERT INTO uslugi (nazwa, cena) VALUES (:nazwa, :cena)');
-        $z->execute([
-            'nazwa' => $nazwa,
-            'cena' => $cena
-        ]);
-
-        header('Location: admin.php');
-        exit;
-    } else {
-        $blad = 'Podaj poprawną nazwę i cenę usługi.';
-    }
 }
 
 $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
@@ -72,7 +52,7 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
                 <th>Akcje</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="lista-uslug">
             <?php foreach ($cennik as $usluga): ?>
                 <tr>
                     <td><?= $usluga['id'] ?></td>
@@ -91,15 +71,9 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
     </table>
 
     <h2>Dodaj usługę</h2>
+    <div id="komunikat" class="alert" role="status"></div>
 
-    <?php if ($blad): ?>
-        <div class="alert alert-danger" role="alert">
-        <?= htmlspecialchars($blad) ?>
-        </div>
-    <?php endif; ?>
-
-    <form method="post">
-        <input type="hidden" name="akcja" value="dodaj">
+    <form method="post" id="formularz-uslugi">
 
         <div class="row g-3 align-items-end">
             <div class="col-md-5">
@@ -119,5 +93,6 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
     </form>
 
     </div>
+    <script src="admin.js"></script>
 </body>
 </html>
