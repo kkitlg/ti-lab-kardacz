@@ -6,8 +6,8 @@ przycisk.addEventListener('click', function () {
     przycisk.setAttribute('aria-expanded', otwarte);
 });
 
-
-const statusInfo = document.querySelector('#status');
+const statusInfo = document.querySelector('#status-tekst');
+const spinner = document.querySelector('.spinner-border');
 const tabela = document.querySelector('#tabela-cennika');
 const poleMax = document.querySelector('#max');
 const wykres = document.querySelector('#wykres');
@@ -74,6 +74,7 @@ function pokazTabele(uslugi) {
 }
 
 async function wczytajUslugi(max = '') {
+    spinner.style.display = 'inline-block';
     try {
         const adres = max === ''
             ? 'api.php'
@@ -90,8 +91,10 @@ async function wczytajUslugi(max = '') {
         rysujWykres(uslugi);
 
         statusInfo.textContent = '';
+        spinner.style.display = 'none';
     } catch (blad) {
         statusInfo.textContent = 'Nie udało się wczytać cennika.';
+        spinner.style.display = 'none';
     }
 }
 

@@ -14,6 +14,7 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Szprycha - serwis rowerowy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
@@ -95,7 +96,10 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
         <h2>Nasz cennik</h2>
         <label for="max">Maksymalna cena usługi (zł):</label>
         <input type="number" id="max" min="0" placeholder="Wpisz maksymalną cenę">
-        <p id="status" role="status">Ładowanie cennika...</p>
+        <p id="status" role="status">
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <span id="status-tekst">Ładowanie cennika...</span>
+        </p>
 
         <table>
         <thead>
@@ -136,8 +140,8 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
 
         <h3>Godziny otwarcia</h3>
 
-        <p>Poniedziałek – piątek: 9:00-17:00</p>
-        <p>Sobota: 9:00-13:00</p>
+        <p>Poniedziałek–piątek: 9:00–17:00</p>
+        <p>Sobota: 9:00–13:00</p>
         <p>Niedziela: nieczynne</p>
 
         <p class="copyright">&copy; <?= $rok ?> <?= $firma ?>. Wszelkie prawa zastrzeżone.</p>

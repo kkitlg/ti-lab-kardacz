@@ -217,3 +217,12 @@ footer p {
 .num {
     text-align: right;
 }
+
+/* Odstępy między sekcjami */
+#cennik {
+    margin-top: 25px;
+}
+
+#sekcja-wykresu {
+    margin-top: 25px;
+}
