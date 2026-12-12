@@ -1,19 +1,6 @@
-
 <?php
 require 'auth.php';
 require 'baza.php';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['akcja'] ?? '') === 'usun') {
-    $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
-
-    if ($id !== false && $id > 0) {
-        $z = $pdo->prepare('DELETE FROM uslugi WHERE id = :id');
-        $z->execute(['id' => $id]);
-    }
-
-    header('Location: admin.php');
-    exit;
-}
 
 $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
 ?>
@@ -59,11 +46,9 @@ $cennik = $pdo->query('SELECT * FROM uslugi ORDER BY id')->fetchAll();
                     <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
                     <td><?= $usluga['cena'] ?></td>
                     <td>
-                        <form method="post">
-                            <input type="hidden" name="akcja" value="usun">
-                            <input type="hidden" name="id" value="<?= $usluga['id'] ?>">
-                            <button type="submit" class="btn btn-danger btn-sm">Usuń</button>
-                        </form>
+                        <button type="button" class="btn btn-danger btn-sm usun-usluge" data-id="<?= $usluga['id'] ?>">
+                            Usuń
+                        </button>
                     </td>
                 </tr>
             <?php endforeach; ?>

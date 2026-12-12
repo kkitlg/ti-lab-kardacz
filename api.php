@@ -70,4 +70,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ]);
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+    session_start();
+
+    if (empty($_SESSION['uzytkownik'])) {
+        odpowiedz(401, ['blad' => 'Brak autoryzacji.']);
+    }
+
+    $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
+
+    if ($id === false || $id < 1) {
+        odpowiedz(400, ['blad' => 'Nieprawidłowe ID usługi.']);
+    }
+
+    $z = $pdo->prepare('DELETE FROM uslugi WHERE id = :id');
+    $z->execute(['id' => $id]);
+
+    http_response_code(204);
+    exit;
+}
+
 odpowiedz(405, ['blad' => 'Metoda niedozwolona.']);
